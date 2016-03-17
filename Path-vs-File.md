@@ -1,4 +1,4 @@
-Preserving [jason's notes in SI-9683](https://issues.scala-lang.org/browse/SI-9683).
+[Preserving [jason's notes in SI-9683](https://issues.scala-lang.org/browse/SI-9683). -- p ]
 
 I've received some more background / tips on NIO that I can share here:
 
