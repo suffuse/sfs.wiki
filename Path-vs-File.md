@@ -11,10 +11,14 @@ The advantages that NIO and NIO.2 has over File APIS -
 - NIO is inherently parallelisable (not sure if this is useful given the single threaded compiler though), but perhaps we can async complete the IO
 - NIO supports WatchService. This is probably not inherently useful for an app that dies, but in the future we perhaps a resident compiler service could use this to limit input scanning
 - File deletes are faster and provide proper exceptions. Not sure of the perf reasons, but parallelism and the cache of the attributes seems likely
+
 A few links:
+
 http://mail.openjdk.java.net/mailman/listinfo/nio-dev
 http://mail.openjdk.java.net/mailman/listinfo/nio-discuss
 http://www.oracle.com/technetwork/articles/javase/nio-139333.html
+
 I have witnessed poor performance of SBT and scalac on Windows file systems in the past which I believe was related to lots of lookups of file attributes of source and class files, so the ability to do this en-masse sounds enticing.
+
 Our next step towards this is to standardize on `-Yclasspath:flat`, which is more memory efficient than the older, default `-Yclasspath:recursive`. This will reduce the surface area of the compiler that interacts with Zip files. We plan to flip the default to `flat` this week as part of 2.12.0-M4, then remove the old implementation by 2.12.0-M5.
 ```
